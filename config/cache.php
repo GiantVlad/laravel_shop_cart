@@ -2,6 +2,8 @@
 
 return [
 
+    'serializable_classes' => false,
+
     /*
     |--------------------------------------------------------------------------
     | Default Cache Store
