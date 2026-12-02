@@ -110,16 +110,10 @@ jobs:
   frontend:
     runs-on: ubuntu-24.04
     name: "Build Frontend"
+    container: node:24.23.0-bookworm
     steps:
       - name: 'Checkout Code'
         uses: actions/checkout@v4
-
-      - name: 'Setup Node'
-        uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
 
       - name: 'Install dependencies'
         run: npm ci
@@ -141,7 +135,9 @@ jobs:
       # byte-identical assets.
       - name: 'Check the committed bundle is up to date'
         run: |
-          if ! git diff --exit-code --stat -- public/build; then
+          if ! git diff --exit-code --stat -- public/build || [ -n "$(git ls-files --others --exclude-standard public/build)" ]; then
+            git status --short --untracked-files=all -- public/build
+            cat public/build/manifest.json
             echo "::error::public/build is stale - run 'npm run build' in frontend/ and commit the result"
             exit 1
           fi
