@@ -136,6 +136,7 @@ jobs:
       - name: 'Check the committed bundle is up to date'
         working-directory: ${{ github.workspace }}
         run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           if ! git diff --exit-code --stat -- public/build || [ -n "$(git ls-files --others --exclude-standard public/build)" ]; then
             git status --short --untracked-files=all -- public/build
             cat public/build/manifest.json
