@@ -134,6 +134,7 @@ jobs:
       # deploy silently. Verified reproducible: a fresh `npm ci && npm run build` produces
       # byte-identical assets.
       - name: 'Check the committed bundle is up to date'
+        working-directory: ${{ github.workspace }}
         run: |
           if ! git diff --exit-code --stat -- public/build || [ -n "$(git ls-files --others --exclude-standard public/build)" ]; then
             git status --short --untracked-files=all -- public/build
