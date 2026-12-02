@@ -138,6 +138,13 @@ jobs:
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           if ! git diff --exit-code --stat -- public/build || [ -n "$(git ls-files --others --exclude-standard public/build)" ]; then
+            echo "Build commit: $(git rev-parse HEAD)"
+            echo "Node: $(node --version); npm: $(npm --version)"
+            if [ "${VITE_PRIMEUI_LICENSE+x}" = x ]; then
+              echo 'VITE_PRIMEUI_LICENSE is set'
+            else
+              echo 'VITE_PRIMEUI_LICENSE is unset'
+            fi
             git status --short --untracked-files=all -- public/build
             cat public/build/manifest.json
             echo "::error::public/build is stale - run 'npm run build' in frontend/ and commit the result"
