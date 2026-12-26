@@ -34,7 +34,7 @@ services:
       - "host.docker.internal:host-gateway"
 
   mariadb:
-    image: mariadb:11.7.2
+    image: mariadb:11
     restart: unless-stopped
     environment:
       - MARIADB_USER=admin
@@ -57,7 +57,7 @@ services:
   # RefreshDatabase, one less service, one less port. Re-add it here if you ever need two engines.
 
   redis:
-    image: redis:6.2.5-alpine
+    image: redis:alpine
     restart: unless-stopped
     ports:
       - '${DOCKER_REDIS_PORT:-6380}:6379'

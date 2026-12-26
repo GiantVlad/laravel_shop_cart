@@ -105,7 +105,7 @@ services:
     logging: *default-logging
 
   mariadb:
-    image: mariadb:11.7.2
+    image: mariadb:11
     restart: unless-stopped
     deploy:
       resources:
@@ -133,7 +133,7 @@ services:
     logging: *default-logging
 
   redis:
-    image: redis:7.4-alpine
+    image: redis:alpine
     restart: unless-stopped
     environment:
       # Same value Laravel reads (REDIS_PASSWORD in the env file); handed to the server
