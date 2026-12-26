@@ -5,18 +5,18 @@
     "preview": "vite preview"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0",
+    "@vitejs/plugin-vue": "^6.1",
     "laravel-vite-plugin": "^3.2",
-    "sass": "^1.106",
-    "sass-embedded": "^1.106",
-    "vue-router": "^5.4"
+    "sass": "^1.109",
+    "sass-embedded": "^1.109",
+    "vue-router": "^5.7"
   },
   "dependencies": {
-    "@inertiajs/vue3": "^3.9",
+    "@inertiajs/vue3": "^3.12",
     "@primeuix/themes": "^3.1",
-    "axios": "^1.20",
+    "axios": "^1.23",
     "primeflex": "^4.0",
-    "primeicons": "^8.0",
+    "primeicons": "^8.1",
     "primevue": "^5.0",
     "vue": "^3.5",
     "vue3-slide-up-down": "^2.1"
